@@ -19,6 +19,8 @@
     <jackson3.version>3.1.7</jackson3.version>
     <!-- Minimum OpenTelemetry release that fixes GHSA-ccrj-gw8r-854m. -->
     <opentelemetry.version>1.67.0</opentelemetry.version>
+    <!-- Minimum HttpClient 5 release that fixes GHSA-72q8-9rgw-5g6j. -->
+    <httpclient5.version>5.6.4</httpclient5.version>
   </properties>
 
   <dependencyManagement>
@@ -45,6 +47,12 @@
         <version>${opentelemetry.version}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+      <!-- elasticsearch-rest5-client 9.5.5 declares httpclient5 5.6.3. -->
+      <dependency>
+        <groupId>org.apache.httpcomponents.client5</groupId>
+        <artifactId>httpclient5</artifactId>
+        <version>${httpclient5.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
